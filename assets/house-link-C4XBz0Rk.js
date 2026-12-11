@@ -1,0 +1,1 @@
+import{h as t}from"./house-slugs-ClMzKDxA.js";function a(n){const e=window.location.pathname.includes("_en"),o=t[n];return o?`${o}${e?"_en":""}.html`:e?`content_en.html?page=${n}`:`content.html?page=${n}`}function c(n){window.location.href=a(n)}window.openPage=c;export{a as h};

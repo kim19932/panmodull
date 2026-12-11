@@ -15,15 +15,35 @@
       media="(prefers-color-scheme: dark)"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Panmodul</title>
+    <!-- SEO -->
+    <meta name="description" content="Nasze realizacje: domy modułowe w Holandii (Driel, Brummen, Duven, Velp) i domy szkieletowe. Zobacz zdjęcia zrealizowanych projektów Panmodul." />
+    <link rel="canonical" href="https://www.panmodul.eu/portfolio" />
+    <link rel="alternate" hreflang="pl" href="https://www.panmodul.eu/portfolio" />
+    <link rel="alternate" hreflang="en" href="https://www.panmodul.eu/portfolio_en" />
+    <link rel="alternate" hreflang="x-default" href="https://www.panmodul.eu/portfolio" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panmodul" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="Portfolio — zrealizowane domy modułowe i szkieletowe | Panmodul" />
+    <meta property="og:description" content="Nasze realizacje: domy modułowe w Holandii (Driel, Brummen, Duven, Velp) i domy szkieletowe. Zobacz zdjęcia zrealizowanych projektów Panmodul." />
+    <meta property="og:url" content="https://www.panmodul.eu/portfolio" />
+    <meta property="og:image" content="https://www.panmodul.eu/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#17191b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- /SEO -->
+    <title>Portfolio — zrealizowane domy modułowe i szkieletowe | Panmodul</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/header_script-CudpdFuv.js"></script>
-    <script type="module" crossorigin src="/assets/portfolio-DY3zkv6X.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/header_script-BSoD5D1m.css">
-    <link rel="stylesheet" crossorigin href="/assets/portfolio-CToAeI49.css">
+    <script type="module" crossorigin src="/assets/header_script-KTcMa_0l.js"></script>
+    <script type="module" crossorigin src="/assets/portfolio-DAWH5dgQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/header_script-CTzNOxyW.css">
+    <link rel="stylesheet" crossorigin href="/assets/portfolio-tdfByhX_.css">
   </head>
   <body>
     <header>
@@ -86,17 +106,17 @@
       </li>
       <li class="nav-option"><a class="underline" href="faq.html">FAQ</a></li>
       <li class="nav-option">
-        <a class="underline close" href="#footer">KONTAKT</a>
+        <a class="underline close" href="#kontakt">KONTAKT</a>
       </li>
       <hr />
       <li class="nav-option language-phone">
-        <button onclick="switchLanguage()" class="close">PL</button>
-        <button onclick="switchLanguage()" class="close">ENG</button>
+        <button class="close">PL</button>
+        <button class="close">ENG</button>
       </li>
     </ul>
     <div class="language">
-      <button onclick="switchLanguage()">PL</button>
-      <button onclick="switchLanguage()">ENG</button>
+      <button>PL</button>
+      <button>ENG</button>
     </div>
   </nav>
 </header>
@@ -135,7 +155,7 @@
           <p>Data budowy: 2021<br />Powierzchnia modułu: 91 m²</p>
         </li>
         <li class="portfolio-items modular-filter">
-          <img
+          <img loading="lazy"
             src="/assets/10001-D5JctK6s.jpg"
             alt=""
             width="600px"
@@ -145,7 +165,7 @@
           <p>Data budowy: 2022<br />Powierzchnia modułu: 94 m²</p>
         </li>
         <li class="portfolio-items modular-filter">
-          <img
+          <img loading="lazy"
             src="/assets/10023-CCkGLMXr.jpg"
             alt=""
             width="600px"
@@ -155,7 +175,7 @@
           <p>Data budowy: 2023<br />Powierzchnia w osiach: 43 m²</p>
         </li>
         <li class="portfolio-items frame-filter">
-          <img
+          <img loading="lazy"
             src="/assets/10024-xTogmVEQ.jpg"
             alt=""
             width="600px"
@@ -167,7 +187,35 @@
       </ul>
     </section>
 
-    <footer class="footer" id="footer">
+    <section class="contact-section" id="kontakt">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <h2>Bezpłatna konsultacja</h2>
+      <p>Zostaw numer telefonu — oddzwonimy i pomożemy dobrać dom do Twoich potrzeb.</p>
+      <p class="contact-direct">
+        <a href="tel:+48793791666">+48 793 791 666</a><br />
+        <a href="mailto:info@panmodul.eu">info@panmodul.eu</a>
+      </p>
+    </div>
+    <form id="contact-form" class="contact-form" novalidate
+      data-ok="Dziękujemy! Skontaktujemy się z Tobą wkrótce." data-err="Nie udało się wysłać. Zadzwoń: +48 793 791 666 lub napisz: info@panmodul.eu">
+      <!-- Ключ Web3Forms: https://web3forms.com (безкоштовно). Поки ключ не вставлено, форма відкриває поштовий клієнт. -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY" />
+      <input type="hidden" name="subject" value="Nowe zapytanie ze strony panmodul.eu" />
+      <input type="hidden" name="from_name" value="panmodul.eu" />
+      <input type="hidden" name="page" value="" />
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+      <label><span>Imię *</span><input type="text" name="name" required autocomplete="name" /></label>
+      <label><span>Telefon *</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+48" /></label>
+      <label><span>E-mail (opcjonalnie)</span><input type="email" name="email" autocomplete="email" /></label>
+      <label class="full"><span>Jaki dom Cię interesuje? (opcjonalnie)</span><textarea name="message" rows="3"></textarea></label>
+      <label class="consent full"><input type="checkbox" name="consent" required /> <span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie. <a href="polityka-prywatnosci.html">Polityka prywatności</a></span></label>
+      <button type="submit" class="full">WYŚLIJ ZAPYTANIE</button>
+      <p class="form-status full" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<footer class="footer" id="footer">
   <div class="footer-container">
     <div class="footer-nav">
       <p class="footer-nav-a">KONTAKT</p>
@@ -179,9 +227,9 @@
           <a href="mailto:info@panmodul.eu" class="p-link">info@panmodul.eu</a>
         </li>
       </ul>
-      <p class="p-link">
-        Świętego Józefa 7A, Magnice, 55-040 Kobierzyce, Polska
-      </p>
+      <a class="p-link" href="https://www.google.com/maps/search/?api=1&amp;query=S%C4%85siedzka%2022%2C%2055-080%20G%C4%85d%C3%B3w%2C%20Polska" target="_blank" rel="noopener">
+        Sąsiedzka 22, 55-080 Gądów, Polska
+      </a>
     </div>
 
     <div class="footer-nav">
@@ -198,6 +246,8 @@
       <p class="footer-nav-a">INFORMACJE</p>
       <ul class="link">
         <li><a class="p-link" href="faq.html">FAQ</a></li>
+        <li><a class="p-link" href="poradnik.html">Poradnik</a></li>
+        <li><a class="p-link" href="polityka-prywatnosci.html">Polityka prywatności</a></li>
       </ul>
     </div>
 
@@ -269,7 +319,7 @@
     </div>
 
     <div class="footer-nav">
-      <p href="" class="footer-nav-a">INFORMACJE PRAWNE</p>
+      <p class="footer-nav-a">INFORMACJE PRAWNE</p>
       <ul class="link">
         <li><p class="p-link">NIP:8961646084</p></li>
         <li><p class="p-link">REGON:540257471</p></li>
@@ -278,6 +328,11 @@
     </div>
   </div>
 </footer>
+
+<div class="fab" aria-label="Kontakt">
+  <a class="fab-btn fab-wa" href="https://wa.me/48793791666" target="_blank" rel="noopener" aria-label="Napisz na WhatsApp" title="Napisz na WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-6 0-5.9 4.9-10.6 10.9-10.6s10.9 4.8 10.9 10.6c.1 5.9-4.8 10.9-10.8 10.9zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2.7 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>
+  <a class="fab-btn fab-call" href="tel:+48793791666" aria-label="Zadzwoń" title="Zadzwoń"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+</div>
 
     <script>
       if (window.location.pathname.endsWith('.html')) {
