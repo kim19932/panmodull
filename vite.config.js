@@ -3,6 +3,8 @@ import { glob } from 'glob';
 import injectHTML from 'vite-plugin-html-inject';
 import FullReload from 'vite-plugin-full-reload';
 import SortCss from 'postcss-sort-media-queries';
+import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
+import faqSchema from './build/faq-schema.js';
 
 export default defineConfig(({ command }) => {
   return {
@@ -11,7 +13,7 @@ export default defineConfig(({ command }) => {
     },
     root: 'src',
     build: {
-      sourcemap: true,
+      sourcemap: false,
       rollupOptions: {
         input: glob.sync('./src/*.html'),
         output: {
@@ -39,9 +41,18 @@ export default defineConfig(({ command }) => {
     },
     plugins: [
       injectHTML(),
+      faqSchema(),
       FullReload(['./src/**/**.html']),
       SortCss({
         sort: 'mobile-first',
+      }),
+      // Стискає картинки під час збірки (імена й формати не змінюються)
+      ViteImageOptimizer({
+        png: { quality: 80 },
+        jpeg: { quality: 78, progressive: true, mozjpeg: true },
+        jpg: { quality: 78, progressive: true, mozjpeg: true },
+        webp: { quality: 80 },
+        svg: { multipass: true },
       }),
     ],
   };

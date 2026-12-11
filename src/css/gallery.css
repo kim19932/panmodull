@@ -20,7 +20,7 @@ img {
 
 .section-hero {
   height: 950px; /* Висота блоку на всю висоту екрана */
-  background-image: url('../img/media_d/module-house-42-3.png'); /* Заміни на своє зображення */
+  background-image: url('../img/media_d/module-house-42-3.jpg'); /* Заміни на своє зображення */
   background-size: cover;
   background-position: center;
   color: white;
@@ -86,7 +86,7 @@ img {
 
 .gallery-item {
   border: solid 1px rgb(225, 225, 225, 25%);
-  width: 1500px;
+  width: min(1500px, calc(100vw - 48px));
 }
 
 .horizontal {

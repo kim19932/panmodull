@@ -283,3 +283,20 @@ p {
   height: 1000px;
   background-color: #17191b;
 }
+
+/* Сторінка будинку не виходить за ширину екрана на ноутбуках (769–1250 px) */
+@media (min-width: 769px) {
+  .wrapper {
+    max-width: calc(100vw - 48px);
+    box-sizing: border-box;
+  }
+  .wrapper > *,
+  .wrapper-details {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .wrapper img {
+    max-width: 100%;
+  }
+}

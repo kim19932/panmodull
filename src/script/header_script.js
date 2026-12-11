@@ -1,3 +1,5 @@
+import './contact.js';
+import './consent.js';
 document.addEventListener('DOMContentLoaded', function () {
   let navbar = document.getElementById('navbar');
   let dropdownMenu = document.querySelector('.dropdown-menu');
@@ -121,40 +123,31 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+// Перемикання мови. Спочатку беремо адресу з <link rel="alternate" hreflang="..."> у <head>
+// (так працює для будь-якої сторінки), інакше — правило index <-> index_en.
 function switchLanguage(toEnglish) {
-  let currentUrl = window.location.href;
-  let newUrl;
+  const path = window.location.pathname;
+  const dir = path.substring(0, path.lastIndexOf('/') + 1);
+  let page = path.substring(dir.length).replace(/\.html$/, '') || 'index';
+  const isEnglish = document.documentElement.lang === 'en' || page.endsWith('_en');
+  if (toEnglish === isEnglish) return; // Вже потрібна мова
 
-  // Перевіряємо, чи ми на кореневій сторінці
-  let isRootPage =
-    currentUrl.endsWith('panmodul.eu/') ||
-    currentUrl.endsWith('panmodul.eu/index.html');
-
-  if (toEnglish) {
-    if (currentUrl.includes('_en')) {
-      return; // Вже англійська версія, нічого не робимо
-    }
-    if (isRootPage) {
-      newUrl = 'https://makuusik.github.io/panmodull/index_en.html';
-    } else if (currentUrl.includes('content')) {
-      newUrl = currentUrl.replace('content', 'content_en');
-    } else {
-      newUrl = currentUrl.replace(/(\.\w+)?$/, '_en$1');
-    }
-  } else {
-    if (!currentUrl.includes('_en')) {
-      return; // Вже базова версія, нічого не робимо
-    }
-    if (isRootPage) {
-      newUrl = 'https://makuusik.github.io/panmodull/index.html';
-    } else if (currentUrl.includes('content_en')) {
-      newUrl = currentUrl.replace('content_en', 'content');
-    } else {
-      newUrl = currentUrl.replace('_en', '');
-    }
+  const alt = document.querySelector(
+    `link[rel="alternate"][hreflang="${toEnglish ? 'en' : 'pl'}"]`
+  );
+  if (alt) {
+    const target = new URL(alt.getAttribute('href'), window.location.href);
+    window.location.href = target.pathname + (target.search || window.location.search);
+    return;
   }
-
-  window.location.href = newUrl;
+  if (toEnglish && !page.endsWith('_en')) {
+    // Сторінка лише польською (напр. статті) — ведемо на англійську головну
+    window.location.href = dir + 'index_en.html';
+    return;
+  }
+  const basePage = page.endsWith('_en') ? page.slice(0, -3) : page;
+  const target = toEnglish ? basePage + '_en' : basePage;
+  window.location.href = dir + target + '.html' + window.location.search + window.location.hash;
 }
 
 document

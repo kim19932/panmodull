@@ -1,10 +1,12 @@
+import { houseUrl } from './house-link.js';
 const buttons = document.querySelectorAll('.btn');
 const indicator = document.querySelector('.indicator');
 const buttonContainer = document.querySelector('.button-container');
 const all_content = document.querySelectorAll('.options-grid');
 
 // Збереження стану вибраного табу в LocalStorage
-const savedTabIndex = localStorage.getItem('activeTabIndex') || 0; // Якщо немає збереженого індексу, вибираємо перший таб
+let savedTabIndex = Number(localStorage.getItem('activeTabIndex_modular')) || 0;
+if (!buttons[savedTabIndex]) savedTabIndex = 0; // захист від неіснуючої вкладки // Якщо немає збереженого індексу, вибираємо перший таб
 const firstButton = buttons[savedTabIndex];
 buttons[savedTabIndex].classList.add('active');
 indicator.style.width = `${firstButton.offsetWidth}px`;
@@ -44,7 +46,7 @@ buttons.forEach((button, index) => {
     all_content[index].classList.add('active');
 
     // Зберігаємо індекс вибраної вкладки
-    localStorage.setItem('activeTabIndex', index);
+    localStorage.setItem('activeTabIndex_modular', index);
   });
 });
 
@@ -99,25 +101,26 @@ function generateHouseBlocksForAllGrids(ranges, jsonData) {
         }
       }
 
-      const houseDiv = document.createElement('button');
+      const houseDiv = document.createElement('a');
+      houseDiv.className = 'house-card';
+      houseDiv.href = houseUrl(i);
       houseDiv.style.animationDelay = `${animationIndex * 0.2}s`;
-      houseDiv.onclick = function () {
-        openPage(i);
-      };
 
       houseDiv.innerHTML = `
           <div class="image-wrapper">
             <img
               class="img-default"
               src="img/modular/${i}.jpg"
-              alt="House ${i}"
+              alt="${title}"
+              loading="lazy"
               width="350"
               height="177"
             />
             <img
               class="img-hover"
               src="img/modular_alt/${i}_alt.jpg"
-              alt="House ${i}"
+              alt="${title} — ${isEnglish ? 'floor plan' : 'rzut (plan)'}"
+              loading="lazy"
               width="350"
               height="177"
             />
@@ -172,11 +175,3 @@ fetch(jsonFile) // Вибір JSON залежно від мови
   })
   .catch(error => console.error('Помилка завантаження JSON:', error));
 
-function openPage(pageNumber) {
-  const pageUrl = isEnglish
-    ? `content_en.html?page=${pageNumber}`
-    : `content.html?page=${pageNumber}`;
-  window.location.href = pageUrl;
-}
-
-window.openPage = openPage;

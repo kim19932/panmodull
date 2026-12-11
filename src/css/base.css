@@ -19,7 +19,7 @@
 body {
   display: flex;
   flex-direction: column;
-  min-width: 100vw;
+  min-width: 100%; /* було 100vw — давало горизонтальний скрол на десктопі */
   min-height: 100vh;
   margin: 0;
 }

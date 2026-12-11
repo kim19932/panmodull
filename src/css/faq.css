@@ -16,7 +16,7 @@ body {
 }
 .section-hero {
   height: 600px; /* Висота блоку на всю висоту екрана */
-  background-image: url('../img/media_d/module-house-42-3.png'); /* Заміни на своє зображення */
+  background-image: url('../img/media_d/module-house-42-3.jpg'); /* Заміни на своє зображення */
   background-size: cover;
   background-position: center;
   color: white;
@@ -51,7 +51,7 @@ h1 {
   display: inline-block;
   margin: 75px 0px;
   max-width: 950px;
-  width: 950px;
+  width: min(950px, calc(100vw - 48px));
 }
 .button-container {
   display: flex;

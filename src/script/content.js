@@ -1,4 +1,8 @@
+import houseSlugs from './house-slugs.js';
+
 function getPolishMonthWord(number) {
+  number = Number(number);
+  if (window.location.href.includes('_en')) return number === 1 ? 'month' : 'months';
   if (number === 1) {
     return 'miesiąc';
   } else if (number >= 2 && number <= 4) {
@@ -6,6 +10,51 @@ function getPolishMonthWord(number) {
   } else {
     return 'miesięcy';
   }
+}
+
+// SEO для картки будинку: свій title, description і canonical для кожного ?page=N,
+// щоб Google не склеював усі будинки в одну сторінку.
+function setMeta(selector, attr, value, create) {
+  let el = document.head.querySelector(selector);
+  if (!el && create) {
+    el = document.createElement(create.tag);
+    Object.entries(create.attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    document.head.appendChild(el);
+  }
+  if (el) el.setAttribute(attr, value);
+}
+
+function updateSeo(pageData, pageId, isEnglish) {
+  const site = 'https://www.panmodul.eu/';
+  const slug = houseSlugs[pageId];
+  const plUrl = slug ? `${site}${slug}` : `${site}content?page=${pageId}`;
+  const enUrl = slug ? `${site}${slug}_en` : `${site}content_en?page=${pageId}`;
+  const url = isEnglish ? enUrl : plUrl;
+
+  const plain = html =>
+    String(html || '')
+      .replace(/<br\s*\/?>/gi, '. ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([.,;:!?])/g, '$1')
+      .replace(/\.{2,}/g, '.')
+      .trim();
+  const info = plain(pageData['short-info']);
+  const text = plain(pageData.descriptions && pageData.descriptions[4]);
+  let desc = [info, text].filter(Boolean).join('. ');
+  if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+
+  const title = `${pageData.title} | Panmodul`;
+  document.title = title;
+  setMeta('meta[name="description"]', 'content', desc);
+  setMeta('meta[property="og:title"]', 'content', title);
+  setMeta('meta[property="og:description"]', 'content', desc);
+  setMeta('meta[property="og:url"]', 'content', url);
+  setMeta('meta[property="og:image"]', 'content', `${site}img/modular/${pageId}.jpg`);
+  setMeta('link[rel="canonical"]', 'href', url);
+  setMeta('link[hreflang="pl"]', 'href', plUrl);
+  setMeta('link[hreflang="en"]', 'href', enUrl);
+  setMeta('link[hreflang="x-default"]', 'href', plUrl);
 }
 
 async function loadData() {
@@ -18,7 +67,16 @@ async function loadData() {
 
     // Отримуємо номер сторінки з URL
     const params = new URLSearchParams(window.location.search);
-    const pageId = Number(params.get('page')) || 1;
+    const staticId = Number(document.body.dataset.page);
+    const pageId = staticId || Number(params.get('page')) || 1;
+
+    // Старі адреси content?page=N перенаправляємо на нові сторінки будинків
+    if (!staticId && houseSlugs[pageId]) {
+      window.location.replace(
+        `${houseSlugs[pageId]}${isEnglish ? '_en' : ''}.html${window.location.hash}`
+      );
+      return;
+    }
     const wrapperDetails = document.querySelectorAll('.wrapper-details'); // Отримуємо всі елементи
 
     if (wrapperDetails.length >= 2) {
@@ -45,6 +103,15 @@ async function loadData() {
       // Оновлення заголовків
       document.getElementById('title').innerText = pageData.title.toUpperCase();
       document.getElementById('title2').innerText = pageData.title;
+      updateSeo(pageData, pageId, isEnglish);
+
+      // Alt-тексти для всіх фото будинку (SEO + доступність)
+      const photoWord = isEnglish ? 'photo' : 'zdjęcie';
+      document.querySelectorAll('main img, body img').forEach((img, i) => {
+        if (!img.getAttribute('alt')) {
+          img.setAttribute('alt', `${pageData.title} — ${photoWord} ${i + 1}`);
+        }
+      });
 
       // Оновлення основного зображення
       const images = document.getElementsByClassName('image1');
@@ -74,8 +141,6 @@ async function loadData() {
       // Оновлення таблиці характеристик
       const tableBody = document.getElementById('table-body');
       tableBody.innerHTML = ''; // Очищення таблиці
-
-      const isEnglish = window.location.href.includes('_en');
 
       const properties_list = isEnglish
         ? [

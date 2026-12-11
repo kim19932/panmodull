@@ -15,7 +15,23 @@
       media="(prefers-color-scheme: dark)"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Panmodul</title>
+    <!-- SEO -->
+    <meta name="description" content="Szczegóły projektu domu Panmodul: zdjęcia, metraż, układ pomieszczeń i specyfikacja techniczna." />
+    <link rel="canonical" href="https://www.panmodul.eu/content" />
+    <link rel="alternate" hreflang="pl" href="https://www.panmodul.eu/content" />
+    <link rel="alternate" hreflang="en" href="https://www.panmodul.eu/content_en" />
+    <link rel="alternate" hreflang="x-default" href="https://www.panmodul.eu/content" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panmodul" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="Projekt domu | Panmodul" />
+    <meta property="og:description" content="Szczegóły projektu domu Panmodul: zdjęcia, metraż, układ pomieszczeń i specyfikacja techniczna." />
+    <meta property="og:url" content="https://www.panmodul.eu/content" />
+    <meta property="og:image" content="https://www.panmodul.eu/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#17191b" />
+    <!-- /SEO -->
+    <title>Projekt domu | Panmodul</title>
     <link rel="stylesheet" href="./css/content.css" />
     <link rel="stylesheet" href="./css/header.css" />
     <link rel="stylesheet" href="./css/footer.css" />
@@ -27,7 +43,7 @@
     />
   </head>
   <body>
-    <load src="./partials/header_en.html" />
+    <load src="./partials/header.html" />
     <section class="hero">
       <h1 id="title"></h1>
     </section>
@@ -38,15 +54,15 @@
           <div class="scroll-images">
             <img class="image1" onclick="changeMainImage(this.src)" />
             <img id="image2" onclick="changeMainImage(this.src)" />
-            <img id="image3" onclick="changeMainImage(this.src)" />
-            <img id="image4" onclick="changeMainImage(this.src)" />
-            <img id="image5" onclick="changeMainImage(this.src)" />
-            <img id="image6" onclick="changeMainImage(this.src)" />
-            <img id="image7" onclick="changeMainImage(this.src)" />
-            <img id="image8" onclick="changeMainImage(this.src)" />
-            <img id="image9" onclick="changeMainImage(this.src)" />
-            <img id="image10" onclick="changeMainImage(this.src)" />
-            <img id="image11" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image3" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image4" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image5" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image6" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image7" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image8" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image9" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image10" onclick="changeMainImage(this.src)" />
+            <img loading="lazy" id="image11" onclick="changeMainImage(this.src)" />
           </div>
 
           <!-- Центр - головне фото -->
@@ -81,7 +97,7 @@
             <p>4. Paroizolacja</p>
             <p>5. OSB - 22 mm</p>
             <p>6. Linoleum</p>
-            <img src="./img/details/10005.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10005.png" alt="" width="200px" />
             <p><strong>PODŁOGA (płytka)</strong></p>
             <p>1. OSB - 10 mm</p>
             <p>2. Deska - 45x145 mm</p>
@@ -90,7 +106,7 @@
             <p>5. Płyta cementowo-włóknista 2 warstwy - 20 mm</p>
             <p>6. Hydroizolacja</p>
             <p>7. Płytka ceramiczna na kleju</p>
-            <img src="./img/details/10006.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10006.png" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>2. Konstrukcja ścian zewnętrznych</summary>
@@ -106,7 +122,7 @@
             <p>9. OSB - 10 mm</p>
             <p>10. Krokwia - 45x45 mm</p>
             <p>11. Falszbrus malowany (boazeria)</p>
-            <img src="./img/details/10001.jpg" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10001.jpg" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>3. Konstrukcja ścian wewnętrznych</summary>
@@ -118,7 +134,7 @@
             <p>5. OSB - 10 mm</p>
             <p>6. Płyta GKL wodoodporna</p>
             <p>7. Płytka ceramiczna na kleju</p>
-            <img src="./img/details/10002.jpg" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10002.jpg" alt="" width="200px" />
             <p><strong>ŚCIANA wewnętrzna</strong></p>
             <p>1. Falszbrus malowany (boazeria)</p>
             <p>2. OSB - 10 mm</p>
@@ -126,7 +142,7 @@
             <p>4. Izolacja - 100 mm</p>
             <p>5. OSB-10 mm</p>
             <p>6. Falszbrus malowany (boazeria)</p>
-            <img src="./img/details/10003.jpg" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10003.jpg" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>4. Konstrukcja dachu</summary>
@@ -141,7 +157,7 @@
             <p>8. OSB - 10 mm</p>
             <p>9. Krokwia - 45x45 mm</p>
             <p>10. Falszbrus (boazeria)</p>
-            <img src="./img/details/10004.jpg" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10004.jpg" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>5. Okna i drzwi</summary>
@@ -183,7 +199,7 @@
             <p>4. Paroizolacja</p>
             <p>5. OSB - 22 mm</p>
             <p>6. Linoleum, panele laminowane</p>
-            <img src="./img/details/10005.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10005.png" alt="" width="200px" />
             <p><strong>PODŁOGA (płytki)</strong></p>
             <p>1. Sklejka laminowana - 18 mm</p>
             <p>2. Deska - 45x195 mm</p>
@@ -192,7 +208,7 @@
             <p>5. Płyta cementowo-włóknista 2 warstwy - 20 mm</p>
             <p>6. Hydroizolacja</p>
             <p>7. Płytki ceramiczne na kleju</p>
-            <img src="./img/details/10006.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10006.png" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>2. Konstrukcja ścian zewnętrznych</summary>
@@ -209,7 +225,7 @@
             <p>10. Krokwia - 45x45 mm</p>
             <p>11. Izolacja - 50 mm</p>
             <p>12. Płyta gipsowo-kartonowa</p>
-            <img src="./img/details/10007.jpg" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10007.jpg" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>3. Konstrukcja ścian wewnętrznych</summary>
@@ -221,7 +237,7 @@
             <p>5. OSB - 10 mm</p>
             <p>6. Wodoodporna płyta gipsowo-kartonowa</p>
             <p>7. Płytki ceramiczne na kleju</p>
-            <img src="./img/details/10008.jpg" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10008.jpg" alt="" width="200px" />
             <p><strong>ŚCIANA wewnętrzna</strong></p>
             <p>1. Płyta gipsowo-kartonowa</p>
             <p>2. OSB - 10 mm</p>
@@ -229,7 +245,7 @@
             <p>4. Deska - 45x95 mm</p>
             <p>5. OSB - 10 mm</p>
             <p>6. Płyta gipsowo-kartonowa</p>
-            <img src="./img/details/10009.jpg" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10009.jpg" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>4. Konstrukcja dachu</summary>
@@ -245,7 +261,7 @@
             <p>9. Belka - 45x45 mm</p>
             <p>10. Izolacja - 50 mm</p>
             <p>11. Płyta gipsowo-kartonowa</p>
-            <img src="./img/details/10010.jpg" alt="" width="200px" />
+            <img loading="lazy" src="./img/details/10010.jpg" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>5. Okna i drzwi</summary>
@@ -292,7 +308,7 @@
             <p>4. Paroizolacja</p>
             <p>5. OSB - 22 mm</p>
             <p>6. Linoleum</p>
-            <img src="./img/details_alt/10001.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10001.png" alt="" width="200px" />
             <p><strong>PODŁOGA (płytka)</strong></p>
             <p>1. OSB - 18 mm</p>
             <p>2. Deska - 45x195 mm</p>
@@ -302,7 +318,7 @@
             <p>6. Hydroizolacja</p>
             <p>7. Płytka ceramiczna na kleju</p>
 
-            <img src="./img/details_alt/10002.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10002.png" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>2. Konstrukcja ścian zewnętrznych</summary>
@@ -323,7 +339,7 @@
             <p>12. Membrana</p>
             <p>13. Falszbrus malowany (boazeria)</p>
 
-            <img src="./img/details_alt/10003.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10003.png" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>3. Konstrukcja ścian wewnętrznych</summary>
@@ -337,7 +353,7 @@
             <p>7. Belka 45×45 mm</p>
             <p>8. Płyta G-K wodoodporna</p>
             <p>9. Płytka ceramiczna na kleju</p>
-            <img src="./img/details_alt/10004.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10004.png" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>4. Konstrukcja dachu</summary>
@@ -352,7 +368,7 @@
             <p>8. Paroizolacja</p>
             <p>9. Belka 45×45 mm</p>
             <p>10. Boazeria (fałszbrus)</p>
-            <img src="./img/details_alt/10005.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10005.png" alt="" width="200px" />
           </div>
         </div>
 
@@ -370,7 +386,7 @@
             <p>4. Paroizolacja</p>
             <p>5. OSB - 22 mm</p>
             <p>6. Linoleum</p>
-            <img src="./img/details_alt/10006.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10006.png" alt="" width="200px" />
             <p><strong>PODŁOGA (płytka)</strong></p>
             <p>1. OSB - 18 mm</p>
             <p>2. Deska - 45x195 mm</p>
@@ -379,7 +395,7 @@
             <p>5. Płyta cementowo-włóknista 2 warstwy - 20 mm</p>
             <p>6. Hydroizolacja</p>
             <p>7. Płytka ceramiczna na kleju</p>
-            <img src="./img/details_alt/10007.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10007.png" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>2. Konstrukcja ścian zewnętrznych</summary>
@@ -397,7 +413,7 @@
             <p>11. Membrana</p>
             <p>12. Płyta gipsowo-kartonowa</p>
 
-            <img src="./img/details_alt/10008.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10008.png" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>3. Konstrukcja ścian wewnętrznych</summary>
@@ -412,7 +428,7 @@
             <p>8. Wodoodporna płyta gipsowo-kartonowa</p>
             <p>9. Płytka ceramiczna na kleju</p>
 
-            <img src="./img/details_alt/10009.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10009.png" alt="" width="200px" />
           </div>
           <div class="details">
             <summary>4. Konstrukcja dachu</summary>
@@ -428,7 +444,7 @@
             <p>9. Belka - 45x45 mm</p>
             <p>10. Materiał izolacyjny - 50 mm</p>
             <p>11. Płyta gipsowo-kartonowa</p>
-            <img src="./img/details_alt/10010.png" alt="" width="200px" />
+            <img loading="lazy" src="./img/details_alt/10010.png" alt="" width="200px" />
           </div>
         </div>
       </div>
@@ -449,7 +465,7 @@
         </div>
       </div>
     </section>
-    <load src="./partials/footer_en.html" />
+    <load src="./partials/footer.html" />
     <script type="module" src="/script/content.js"></script>
     <script type="module" src="/script//header_script.js"></script>
   </body>

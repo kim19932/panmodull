@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.play();
+          entry.target.play().catch(() => {}); // браузер може заблокувати автозапуск — це не помилка
         } else {
           entry.target.pause();
         }

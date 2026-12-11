@@ -87,6 +87,8 @@ h1 {
   margin: 0;
 
   width: fit-content;
+  max-width: 100%;
+  min-width: 0;
 
   outline: solid 1px rgb(255, 255, 255, 50%);
 }
@@ -95,6 +97,11 @@ h1 {
   display: flex;
   justify-content: center;
   align-content: center;
+}
+
+.portfolio-items img {
+  max-width: 100%;
+  height: auto;
 }
 
 .portfolio-items h2 {

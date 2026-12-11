@@ -3,7 +3,7 @@
   position: fixed; /* Закріплюємо навбар */
   top: 0;
   left: 0;
-  width: 100vw; /* Займає всю ширину екрану */
+  width: 100%; /* 100% замість 100vw: без смуги прокрутки, не вилазить за край */
   height: auto;
   color: white;
   padding: 12px 30px 25px 30px;
@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: flex-start;
   z-index: 1000; /* Щоб навбар був зверху */
-  gap: 128px;
+  gap: clamp(24px, 6vw, 128px);
   background: rgba(0, 0, 0, 0); /* Повністю прозорий */
   box-sizing: border-box;
   transition: background-color 0.3s ease-in-out;
@@ -73,7 +73,7 @@ a {
   align-self: flex-end;
   list-style: none;
   display: flex;
-  gap: 64px;
+  gap: clamp(20px, 3.5vw, 64px);
   margin: 0;
   padding: 0;
   font-weight: 400;
@@ -104,6 +104,9 @@ a {
   display: block;
 }
 .language {
+  display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   margin-left: auto;
   margin-right: 20px;
   text-align: center;

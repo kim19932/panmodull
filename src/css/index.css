@@ -22,7 +22,7 @@ img {
 
 .section-hero {
   height: 90vh; /* Висота блоку на всю висоту екрана */
-  background-image: url('../img/media_d/Modern-Minimalist-Exterior-2014 (1).png'); /* Заміни на своє зображення */
+  background-image: url('../img/media_d/hero-house.jpg'); /* Заміни на своє зображення */
   background-size: cover;
   background-position: center;
   color: white;
@@ -159,7 +159,7 @@ img {
 .houses-container {
   display: flex;
   height: 436px;
-  width: 1216px;
+  width: min(1216px, calc(100vw - 48px));
   gap: 25px;
 }
 .img-container {
@@ -170,7 +170,17 @@ img {
   background-color: white;
 }
 
+.houses-container > * {
+  min-width: 0;
+  flex: 1 1 0;
+}
+.houses-container button {
+  max-width: 100%;
+}
+
 .houses-container img {
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
   background-color: white;
 }
@@ -665,4 +675,17 @@ img {
   .cards-container {
     -webkit-tap-highlight-color: transparent;
   }
+}
+
+/* Заголовок H1 для пошукових систем і скрінрідерів (візуально прихований) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
