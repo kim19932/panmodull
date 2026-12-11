@@ -96,6 +96,11 @@ async function loadData() {
       );
     }
 
+    // Блоки специфікації без вмісту не показуємо
+    wrapperDetails.forEach(w => {
+      if (!w.querySelector('p')) w.style.display = 'none';
+    });
+
     // Знаходимо відповідний запис у JSON за index
     const pageData = data.find(item => item.index === pageId);
 
