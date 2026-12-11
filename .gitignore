@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Згенеровані сторінки будинків (build/generate-pages.mjs)
+src/*-mh-*.html
+src/*-fh-*.html
+src/script/house-slugs.js
+src/public/sitemap.xml
